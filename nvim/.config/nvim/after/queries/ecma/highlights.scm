@@ -14,3 +14,6 @@
   "new"
   "delete"
 ] @keyword.operator.new
+
+; `default` in `export default` / `switch default` -> purple (VSCode keyword.control)
+"default" @keyword.control.default

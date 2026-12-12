@@ -129,6 +129,12 @@ local function apply()
     -- JS/TS word-operators, see after/queries/ecma/highlights.scm
     ['@keyword.operator.expression'] = { fg = C.keyword }, -- typeof/in/instanceof
     ['@keyword.operator.new'] = { fg = C.control }, -- new/delete
+    ['@keyword.control.default'] = { fg = C.control }, -- export default / switch default
+
+    -- JSX: see after/queries/jsx/highlights.scm
+    -- lowercase intrinsics (<div>) blue; capitalized components (<Button>)
+    -- resolve to @type (teal) via the query above, like VSCode semantics
+    ['@tag.builtin'] = { fg = C.tag },
 
     -- diff (markup.inserted/deleted/changed)
     ['@diff.plus'] = { fg = C.number },
