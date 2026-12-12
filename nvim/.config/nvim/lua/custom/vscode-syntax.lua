@@ -1,6 +1,8 @@
 -- VSCode "Dark Modern" syntax colors, layered on top of the current
 -- colorscheme (inspired by Mofiqul/vscode.nvim).
 --
+-- Token colors are taken verbatim from VSCode's Dark Modern theme, which
+-- inherits its tokenColors from Dark+ (dark_plus.json -> dark_vs.json).
 -- Only code highlighting is overridden -- the background / UI colors of the
 -- active colorscheme are left untouched. Re-applied on every :colorscheme.
 
@@ -89,7 +91,8 @@ local function apply()
 
     -- variables / members
     ['@variable'] = { fg = C.variable },
-    ['@variable.builtin'] = { fg = C.variable },
+    -- VSCode renders `this` / `self` / `nil` / `null` / `undefined` in keyword blue
+    ['@variable.builtin'] = { fg = C.keyword },
     ['@variable.parameter'] = { fg = C.variable },
     ['@variable.member'] = { fg = C.variable },
     ['@parameter'] = { fg = C.variable }, -- legacy
@@ -98,7 +101,7 @@ local function apply()
 
     -- constants
     ['@constant'] = { fg = C.constant },
-    ['@constant.builtin'] = { fg = C.constant },
+    ['@constant.builtin'] = { fg = C.keyword },
 
     -- types / namespaces
     ['@type'] = { fg = C.type },
@@ -116,7 +119,31 @@ local function apply()
     ['@tag'] = { fg = C.tag },
     ['@tag.attribute'] = { fg = C.attribute },
     ['@tag.delimiter'] = { fg = C.tag_delim },
-    ['@markup.list'] = { fg = C.tag },
+    ['@keyword.modifier'] = { fg = C.keyword },
+    ['@error'] = { fg = '#F44747' }, -- invalid
+
+    -- regular expressions (Dark+ scope colors)
+    ['@string.regexp'] = { fg = C.regex },
+    ['@constant.regexp'] = { fg = '#646695' },
+
+    -- JS/TS word-operators, see after/queries/ecma/highlights.scm
+    ['@keyword.operator.expression'] = { fg = C.keyword }, -- typeof/in/instanceof
+    ['@keyword.operator.new'] = { fg = C.control }, -- new/delete
+
+    -- diff (markup.inserted/deleted/changed)
+    ['@diff.plus'] = { fg = C.number },
+    ['@diff.minus'] = { fg = C.string },
+    ['@diff.delta'] = { fg = C.keyword },
+
+    -- markdown (markup.* scopes from dark_vs.json)
+    ['@markup.heading'] = { bold = true, fg = C.keyword },
+    ['@markup.bold'] = { bold = true, fg = C.keyword },
+    ['@markup.italic'] = { italic = true, fg = C.control },
+    ['@markup.underline'] = { underline = true },
+    ['@markup.strikethrough'] = { strikethrough = true },
+    ['@markup.raw'] = { fg = C.string },
+    ['@markup.quote'] = { fg = C.comment },
+    ['@markup.list'] = { fg = '#6796E6' },
   }
 
   for name, spec in pairs(groups) do
