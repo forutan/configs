@@ -136,6 +136,14 @@ local function apply()
     -- resolve to @type (teal) via the query above, like VSCode semantics
     ['@tag.builtin'] = { fg = C.tag },
 
+    -- import/export braces, see after/queries/ecma/highlights.scm
+    ['@punctuation.bracket.import'] = { fg = C.func },
+
+    -- LSP semantic tokens (readonly -> constant blue, like VSCode's
+    -- variable.other.constant; enum members #4FC1FF)
+    ['@lsp.mod.readonly'] = { fg = C.constant },
+    ['@lsp.type.enumMember'] = { fg = C.constant },
+
     -- diff (markup.inserted/deleted/changed)
     ['@diff.plus'] = { fg = C.number },
     ['@diff.minus'] = { fg = C.string },

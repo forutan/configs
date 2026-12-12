@@ -17,3 +17,11 @@
 
 ; `default` in `export default` / `switch default` -> purple (VSCode keyword.control)
 "default" @keyword.control.default
+
+; import braces render yellow in VSCode (meta.block resolves to the
+; function-yellow rule); captured distinctly so only imports are yellow
+(named_imports
+  [
+    "{"
+    "}"
+  ] @punctuation.bracket.import)
