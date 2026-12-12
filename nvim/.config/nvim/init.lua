@@ -575,6 +575,10 @@ require('lazy').setup({
     priority = 1000, -- Make sure to load this before all the other start plugins.
     init = function()
       vim.cmd.colorscheme 'tokyonight-night'
+
+      -- VSCode Dark Modern code colors on top of the theme (background untouched).
+      require('custom.vscode-syntax').setup()
+
       -- You can configure highlights by doing something like:
       vim.cmd.hi 'Comment gui=none'
     end,
