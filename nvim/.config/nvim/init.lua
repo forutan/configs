@@ -133,10 +133,24 @@ function ToggleNetrwFloat()
   })
 end
 
-vim.keymap.set('n', '<leader>e', ToggleNetrwFloat, { silent = true })
+-- vim.keymap.set('n', '<leader>e', ToggleNetrwFloat, { silent = true })
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+
+-- Show the diagnostic (error/warning) under the cursor in a float window
+vim.keymap.set('n', 'gl', vim.diagnostic.open_float, { desc = 'Show diagnostic under cursor' })
+
+-- Auto-show the diagnostic under the cursor after sitting still (like VS Code hover)
+vim.api.nvim_create_autocmd('CursorHold', {
+  group = vim.api.nvim_create_augroup('kickstart-diagnostic-float', { clear = true }),
+  callback = function()
+    local diagnostics = vim.diagnostic.get(0, { lnum = vim.fn.line '.' - 1 })
+    if #diagnostics > 0 then
+      vim.diagnostic.open_float(nil, { focus = false })
+    end
+  end,
+})
 
 -- TODO: Should i modify this line
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
@@ -359,6 +373,7 @@ require('lazy').setup({
 
           map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
           map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
+          map('<M-.>', vim.lsp.buf.code_action, 'Quick fix (like VS Code)', { 'n', 'x' })
           map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
           -- The following two autocommands are used to highlight references of the
