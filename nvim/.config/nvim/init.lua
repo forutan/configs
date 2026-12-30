@@ -556,7 +556,7 @@ require('lazy').setup({
 
           ['<C-y>'] = cmp.mapping.confirm { select = true },
 
-          ['<C-;>'] = cmp.mapping.complete {},
+          ['<C-e>'] = cmp.mapping.complete {},
 
           -- <c-l> will move you to the right of each of the expansion locations.
           ['<C-l>'] = cmp.mapping(function()
